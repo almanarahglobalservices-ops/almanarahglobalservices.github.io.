@@ -329,3 +329,34 @@ label.btn.mk-cam{margin-inline-start:6px}
 .mk-moreopt summary{cursor:pointer;font-weight:600;color:#101B45;padding:8px 0}
 .mk-card .seller[data-store]{cursor:pointer;align-self:flex-start;max-width:100%;min-height:34px;margin:6px 0 0 -4px;padding:6px 12px 6px 9px;border-radius:999px;background:rgba(183,138,50,.13);border:1px solid rgba(183,138,50,.35);color:#101B45;font-weight:700;font-size:.8rem;line-height:1.2;position:relative;z-index:2;-webkit-tap-highlight-color:rgba(183,138,50,.25);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mk-card .seller[data-store]:active{background:rgba(183,138,50,.3)}.mk-card .seller[data-store] .go{margin-left:auto;padding-left:4px;color:#B78A32}html[data-theme=dark] .mk-card .seller[data-store]{color:#f3e7cc}
 .mk-card .seller[data-store]:hover{color:#B78A32}
+/* AL MANARAH own agency — featured on home */
+.amg-feat{background:linear-gradient(160deg,#0b153b 0%,#14225c 100%);color:#fff;padding:0 0 clamp(40px,6vw,64px);position:relative;overflow:hidden;border-top:3px solid var(--gold)}
+.amg-ticker{background:var(--gold);color:#0b153b;overflow:hidden;white-space:nowrap;font:800 .9rem/1 var(--sans);padding:11px 0}
+.amg-track{display:inline-flex;gap:42px;animation:amgRun 38s linear infinite;padding-inline-start:20px}
+.amg-feat:hover .amg-track{animation-play-state:paused}
+@keyframes amgRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir=rtl] .amg-track{animation-name:amgRunR}
+@keyframes amgRunR{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.amg-head{display:flex;gap:18px;align-items:center;margin:clamp(28px,4vw,40px) 0 24px}
+.amg-head img{width:72px;height:72px;border-radius:50%;background:#fff;padding:4px;flex:none;box-shadow:0 0 0 3px var(--gold)}
+.amg-head h2{color:#fff;margin:6px 0 4px;font-size:clamp(1.45rem,3.4vw,2.3rem)}
+.amg-head p{color:#dfe3f3;margin:0;font-size:1rem}
+.amg-star{display:inline-block;background:var(--gold);color:#0b153b;font:800 .74rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.amg-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(183,138,50,.6);margin-bottom:22px;transition:transform .18s}
+.amg-promo:hover{transform:translateY(-3px);color:#fff}
+.amg-promo img{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;object-position:center 30%}
+.amg-promo-txt{padding:clamp(20px,3.5vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
+.amg-promo-txt h3{color:var(--gold);font-size:clamp(1.5rem,3.4vw,2.3rem);margin:0}
+.amg-promo-txt p{color:#e8ebf6;margin:0}
+.amg-tag{font:800 .78rem/1 var(--sans);background:#fff;color:#0b153b;padding:6px 11px;border-radius:999px;animation:amgPulse 2.4s ease-in-out infinite}
+@keyframes amgPulse{50%{box-shadow:0 0 0 6px rgba(183,138,50,.35)}}
+.amg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.amg-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;border-radius:var(--radius-sm);overflow:hidden;text-decoration:none;color:#fff;padding:14px;isolation:isolate;transition:transform .18s}
+.amg-tile:hover{transform:translateY(-3px);color:#fff}
+.amg-tile img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;object-position:center top;z-index:-2}
+.amg-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,59,.05) 25%,rgba(11,21,59,.9));z-index:-1}
+.amg-tile b{font:800 1.1rem/1.2 var(--sans)}
+.amg-tile span{font-size:.84rem;color:#e3e6f2;line-height:1.35}
+.amg-badal{outline:2px solid var(--gold);outline-offset:-2px}
+.amg-cta{text-align:center;margin:26px 0 0}
+@media (max-width:760px){.amg-promo{grid-template-columns:1fr}.amg-promo img{min-height:170px;max-height:220px}.amg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.amg-tile{min-height:140px}.amg-head img{width:56px;height:56px}}
