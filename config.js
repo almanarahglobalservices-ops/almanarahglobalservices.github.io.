@@ -12,16 +12,11 @@ window.SITE_CONFIG = {
   promo: {
     on: true,
     float: false,
-    link: "/al-manarah-travels",     // where the top bar "Book now" button goes                  // bottom floating card (false = hidden)
-    id: "dec2026",
-    title: "December Umrah 2026", titleFr: "Omra de décembre 2026",
-    dates: "26 Dec 2026 – 4 Jan 2027", datesFr: "26 déc. 2026 – 4 janv. 2027",
-    from: "Departing from Côte d'Ivoire", fromFr: "Départ de Côte d’Ivoire",
-    price: 1650000, currency: "FCFA",
-    departure: "2026-12-26",
-    lastPlaces: true,                // shows "Last places" wording
-    endsOn: "2026-12-13",            // booking closes: the offer is removed from this date
-    fullUntil: "2027-01-05"          // until this date a small "group full — next Umrah" bar is shown
+    id: "ramadan2027",
+    title: "Ramadan Umrah 2027", titleFr: "Omra du Ramadan 2027", titleAr: "عمرة رمضان 2027",
+    upcoming: true,                  // announced without dates or price: only the top bar with "Get a quote" is shown
+    upcomingUntil: "2027-03-01"      // the bar disappears by itself from this date
+    // When dates and price are fixed: remove "upcoming" and add dates/datesFr, from/fromFr, price, currency, departure, endsOn
   },
 
   // Online payment by mobile money (customers pay, then upload their receipt on pay.html)

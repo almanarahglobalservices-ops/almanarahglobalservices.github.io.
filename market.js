@@ -431,7 +431,7 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#tutoBtn,[data-tuto]")) { e.preventDefault(); tutoModal(); } });
 
   async function pageHome() {
-    setTimeout(function () { welcome(false); }, 900);
+    /* the buy/sell welcome window no longer opens by itself: it hid the Umrah offer. The "Video" button still opens it. */
     var wv = $("#mkVideo"); if (wv) wv.addEventListener("click", function () { welcome(true); });
     var catsP = cats(); /* runs at the same time as the home queries below */
     var CC = myCountry();

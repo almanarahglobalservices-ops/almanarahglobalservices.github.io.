@@ -678,7 +678,7 @@
   /* ---------- Promotion (settings in config.js → promo) ---------- */
   function fmtPrice(n) { return lang === "fr" ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function promoDays(P) { return Math.ceil((new Date(P.departure + "T00:00:00") - new Date()) / 86400000); }
-  function promoActive(P) { return P && P.on && new Date() < new Date((P.endsOn || P.departure) + "T00:00:00"); }
+  function promoActive(P) { return P && P.on && !P.upcoming && new Date() < new Date((P.endsOn || P.departure) + "T00:00:00"); }
   function promoText(P) {
     var d = promoDays(P), fr = lang === "fr";
     if (lang === "ar") return {
@@ -712,6 +712,18 @@
   function initPromo() {
     var P = CFG.promo;
     if (!promoActive(P)) {
+      if (P && P.on && P.upcoming && (!P.upcomingUntil || new Date() < new Date(P.upcomingUntil + "T00:00:00"))) {
+        var ub = mk("div", { "class": "promo-bar" });
+        ub.innerHTML = '<div class="container"><span class="pb-dot"></span><span class="pb-t"><b></b> <span></span></span><a class="pb-btn" href="/contact.html?service=umrah"></a></div>';
+        document.body.insertBefore(ub, document.querySelector(".topbar") || document.body.firstChild);
+        promoEls.push(function () {
+          var w = function (en, fr, ar) { return lang === "fr" ? fr : lang === "ar" ? ar : en; };
+          ub.querySelector(".pb-t b").textContent = "🌙 " + w(P.title, P.titleFr || P.title, P.titleAr || P.title);
+          ub.querySelector(".pb-t span").textContent = w("— book early, places are limited.", "— réservez tôt, places limitées.", "— احجز مبكرًا، فالأماكن محدودة.");
+          ub.querySelector(".pb-btn").textContent = w("Get a quote →", "Demander un devis →", "اطلب عرض السعر ←");
+        });
+        return;
+      }
       if (P && P.on && P.fullUntil && new Date() < new Date(P.fullUntil + "T00:00:00")) {
         var fb = mk("div", { "class": "promo-bar" });
         fb.innerHTML = '<div class="container"><span class="pb-dot"></span><span class="pb-t"></span><a class="pb-btn" href="contact.html?service=umrah"></a></div>';
